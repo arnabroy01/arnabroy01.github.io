@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post By Ananya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(238, 90, 36, 0.3);
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(238, 90, 36, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Planning Tool */
+        .planning-tool {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .tool-container {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+        }
+
+        .event-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(238, 90, 36, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Event Display */
+        .event-display {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .event-display.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Eventify</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#planning-tool">Plan Event</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Blogs and Events By Ananya</h1>
+                <p>Professional event bloggings that bring your vision to life with precision and creativity</p>
+                <a href="#planning-tool" class="cta-button">Plan Your Event</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎉</div>
+                    <h3>Corporate Events</h3>
+                    <p>Professional conferences, team building events, product launches, and corporate celebrations tailored to your business needs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💒</div>
+                    <h3>Weddings</h3>
+                    <p>Dream weddings from intimate ceremonies to grand celebrations, with attention to every detail of your special day.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎂</div>
+                    <h3>Private Parties</h3>
+                    <p>Birthday parties, anniversaries, graduations, and personal celebrations that create lasting memories.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎪</div>
+                    <h3>Special Events</h3>
+                    <p>Festivals, charity galas, award ceremonies, and unique events that require creative planning and execution.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Event Coordination</h3>
+                    <p>Full-service coordination including venue selection, vendor management, timeline creation, and day-of execution.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Event Design</h3>
+                    <p>Creative themes, decorations, lighting, and atmosphere design that transforms any space into your vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planning-tool" class="planning-tool">
+        <div class="container">
+            <div class="tool-container">
+                <h2>Event Planning Tool</h2>
+                <p>Get started with planning your perfect event. Fill out the details below and we'll create a customized plan for you.</p>
+                
+                <form class="event-form" id="eventForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventName">Event Name</label>
+                            <input type="text" id="eventName" name="eventName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Select Type</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="birthday">Birthday Party</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="conference">Conference</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Event Date</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestCount">Number of Guests</label>
+                            <input type="number" id="guestCount" name="guestCount" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Select Budget</option>
+                                <option value="under-5k">Under $5,000</option>
+                                <option value="5k-15k">$5,000 - $15,000</option>
+                                <option value="15k-30k">$15,000 - $30,000</option>
+                                <option value="30k-50k">$30,000 - $50,000</option>
+                                <option value="over-50k">Over $50,000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="venue">Preferred Venue Type</label>
+                            <select id="venue" name="venue" required>
+                                <option value="">Select Venue</option>
+                                <option value="indoor">Indoor</option>
+                                <option value="outdoor">Outdoor</option>
+                                <option value="hotel">Hotel</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="home">Private Home</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests or Theme Ideas</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Tell us about your vision, theme ideas, or any special requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Create Event Plan</button>
+                </form>
+                
+                <div id="eventDisplay" class="event-display">
+                    <h3>Your Event Plan</h3>
+                    <div id="planContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why Choose Eventify?</h2>
+                    <p>With over 10 years of experience in event planning, we've mastered the art of creating memorable experiences. Our team of creative professionals works closely with you to understand your vision and bring it to life with precision and style.</p>
+                    <p>From intimate gatherings to large-scale celebrations, we handle every detail so you can focus on enjoying your special moment. Our comprehensive approach includes planning, coordination, design, and execution.</p>
+                    <ul style="margin-top: 1rem; list-style-type: none;">
+                        <li>✓ Full-service event planning</li>
+                        <li>✓ Creative design and theming</li>
+                        <li>✓ Vendor coordination</li>
+                        <li>✓ Day-of event management</li>
+                        <li>✓ Budget optimization</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    🎭
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>📧 hello@eventify.com</p>
+                    <p>📞 (555) 123-4567</p>
+                    <p>📍 123 Event Street, Party City, PC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="#services">Corporate Events</a></p>
+                    <p><a href="#services">Weddings</a></p>
+                    <p><a href="#services">Private Parties</a></p>
+                    <p><a href="#services">Event Design</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#services">Services</a></p>
+                    <p><a href="#planning-tool">Plan Event</a></p>
+                    <p><a href="#about">About Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p><a href="#">Facebook</a></p>
+                    <p><a href="#">Instagram</a></p>
+                    <p><a href="#">Twitter</a></p>
+                    <p><a href="#">LinkedIn</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Eventify. All rights reserved. | Professional Event Planning Services</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Event form handling
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const eventData = Object.fromEntries(formData);
+            
+            // Generate event plan
+            const plan = generateEventPlan(eventData);
+            
+            // Display the plan
+            const planContent = document.getElementById('planContent');
+            const eventDisplay = document.getElementById('eventDisplay');
+            
+            planContent.innerHTML = plan;
+            eventDisplay.classList.add('show');
+            
+            // Scroll to the result
+            eventDisplay.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function generateEventPlan(data) {
+            const eventDate = new Date(data.eventDate);
+            const formattedDate = eventDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            let recommendations = '';
+            
+            // Generate recommendations based on event type
+            switch(data.eventType) {
+                case 'wedding':
+                    recommendations = `
+                        <strong>Wedding Recommendations:</strong>
+                        • Consider a wedding planner for timeline coordination
+                        • Book photographer and videographer early
+                        • Plan ceremony and reception flow
+                        • Coordinate with caterer for dietary restrictions
+                        • Arrange transportation for guests
+                    `;
+                    break;
+                case 'corporate':
+                    recommendations = `
+                        <strong>Corporate Event Recommendations:</strong>
+                        • Professional AV equipment setup
+                        • Branded materials and signage
+                        • Networking areas and refreshment stations
+                        • Registration and check-in systems
+                        • Follow-up communication strategy
+                    `;
+                    break;
+                case 'birthday':
+                    recommendations = `
+                        <strong>Birthday Party Recommendations:</strong>
+                        • Age-appropriate entertainment and activities
+                        • Themed decorations and party favors
+                        • Birthday cake and refreshment planning
+                        • Music playlist preparation
+                        • Photo booth or entertainment setup
+                    `;
+                    break;
+                default:
+                    recommendations = `
+                        <strong>General Event Recommendations:</strong>
+                        • Venue decoration and ambiance setup
+                        • Catering and refreshment coordination
+                        • Entertainment and activity planning
+                        • Guest communication and RSVP tracking
+                        • Day-of coordination timeline
+                    `;
+            }
+            
+            return `
+                <div style="text-align: left;">
+                    <h4>Event Summary</h4>
+                    <p><strong>Event:</strong> ${data.eventName}</p>
+                    <p><strong>Type:</strong> ${data.eventType.charAt(0).toUpperCase() + data.eventType.slice(1)}</p>
+                    <p><strong>Date:</strong> ${formattedDate}</p>
+                    <p><strong>Guests:</strong> ${data.guestCount}</p>
+                    <p><strong>Budget:</strong> ${data.budget.replace('-', ' - ').replace('k', 'K').replace('under', 'Under').replace('over', 'Over')}</p>
+                    <p><strong>Venue Type:</strong> ${data.venue.charAt(0).toUpperCase() + data.venue.slice(1)}</p>
+                    
+                    <h4 style="margin-top: 1.5rem;">Planning Timeline</h4>
+                    <p><strong>8-12 weeks before:</strong> Venue booking, save the dates, initial vendor research</p>
+                    <p><strong>6-8 weeks before:</strong> Finalize catering, entertainment, and key vendors</p>
+                    <p><strong>4-6 weeks before:</strong> Send invitations, confirm details with vendors</p>
+                    <p><strong>2-4 weeks before:</strong> Final headcount, seating arrangements, day-of timeline</p>
+                    <p><strong>1 week before:</strong> Final confirmations, setup schedule, emergency contacts</p>
+                    
+                    <h4 style="margin-top: 1.5rem;">Customized Recommendations</h4>
+                    <div style="white-space: pre-line;">${recommendations}</div>
+                    
+                    ${data.specialRequests ? `
+                        <h4 style="margin-top: 1.5rem;">Special Requests</h4>
+                        <p style="font-style: italic;">"${data.specialRequests}"</p>
+                        <p>We'll incorporate these ideas into your personalized planning process!</p>
+                    ` : ''}
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                        <p><strong>Next Steps:</strong></p>
+                        <p>Our event planning team will contact you within 24 hours to discuss your event in detail and provide a comprehensive proposal. We're excited to help make your event unforgettable!</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add some interactive animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards for animation
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('eventDate').min = today;
+    </script>
+</body>
+</html>
